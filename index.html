@@ -87,6 +87,8 @@ details .campos{margin-top:12px;grid-template-columns:repeat(5,1fr)}
 .folha .livre{min-height:22px;white-space:pre-wrap}
 .folha .assina{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:26px;opacity:.6;font:400 15px/1 var(--titulo)}
 .folha .assina .logo{--e:.07}
+.folha .cab-olimpo{display:flex;align-items:center;background:#2B2928;border-bottom:3px solid #FDD900;border-radius:6px;padding:12px 16px;margin:0 0 18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.folha .cab-olimpo img{display:block;height:28px;width:auto}
 
 .rodape{color:var(--suave);font-size:12px;padding:10px 0 34px}
 
@@ -548,6 +550,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Hidra;
     f.textContent = "";
     var P = function (t) { f.appendChild(el("p", null, t)); };
     var T = function (t, atencao) { f.appendChild(el("h3", atencao ? { "class": "atencao" } : null, t)); };
+    var cab = el("div", { "class": "cab-olimpo" }); cab.appendChild(el("img", { src: "assets/olimpo/olimpo-marca-branca.png", alt: "Olimpo Instituto" })); f.appendChild(cab);
     f.appendChild(el("h2", null, "Orientação de hidratação"));
 
     var meta = el("div", { "class": "meta" });
@@ -584,8 +587,6 @@ if (typeof module !== "undefined" && module.exports) module.exports = Hidra;
 
     if (v("f_obs").trim()) { T("Observações"); f.appendChild(el("p", { "class": "livre" }, v("f_obs").trim())); }
 
-    var ass = el("div", { "class": "assina" }), lg = el("div", { "class": "logo" });
-    lg.appendChild(el("img", { src: "assets/logo/logo.png", alt: "" })); ass.appendChild(lg); ass.appendChild(el("span", null, "Dr. Túlio Castro")); f.appendChild(ass);
   }
 
   form.addEventListener("input", desenhar);
