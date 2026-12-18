@@ -33,6 +33,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
   ok(['5,5 L', '812 mL/h', '1.100 mL/h', '990 mg/h', '4.950 mg', '425 mg/h', '565 mg/h', '2,8 g', '360 a 504 mL', '216 a 360 mL', 'reposição planejada'].every(x => r.includes(x)), 'caso 1: valores da prova');
   ok((await p.locator('#p1_avisos').innerText()).includes('não cobre a perda de sódio'), 'caso 1: alerta de sódio');
   const folha = await p.locator('#folha').innerText();
+  ok(await p.locator('#folha .cab-olimpo img').evaluate(i => i.naturalWidth > 0) && !(await p.locator('#folha').innerText()).includes('Túlio') && (await p.locator('#folha .assina').count()) === 0, 'folha: logo do Olimpo no topo, sem a assinatura do Dr. Túlio');
   ok(['Paciente Fictício', '5 h', '360 a 504 mL', '850 mL por hora', '213 mL a cada 15 minutos', 'entre 812 e 1.100 mL', '990 mg', '425 mg', '1,5 L'].every(x => folha.includes(x)), 'folha do paciente preenchida');
   await p.fill('#f_int', '20');
   ok((await p.locator('#folha').innerText()).includes('283 mL a cada 20 minutos'), 'folha: intervalo entre goles editável');
